@@ -1,0 +1,130 @@
+.nav-wrapper{
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header, footer{
+    background-color: var(--pink-logo);
+    width: 100%;
+}
+
+header img, footer img {
+    height: 100px;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+}
+
+header nav ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+header nav a {
+    font-size: 1.1rem;
+    font-weight: 200;
+    text-decoration: none;
+    color: white;
+    padding: 8px 10px;
+    display: inline-block;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container-brand h1, .container-brand h4{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Tan Pearl";
+    font-weight: lighter;
+    color: #fc79b2;
+}
+
+.container-brand h1{
+    font-size: 1.6rem;
+    margin-top: 1rem;
+}
+.container-brand h4{
+    font-size: 0.7rem;
+}
+
+.footer-content{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 0;
+
+}
+
+.footer{
+    padding: 2rem 0;
+    box-sizing: border-box;
+}
+
+.benefit-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 1rem;
+}
+
+.benefit-items p {
+    color: white;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.benefit-items img {
+    max-height: 3rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0.5rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links li {
+    margin-right: 2rem;
+}
+
+/* Ajuste para os botões (que substituem os links) */
+.footer-links button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+}
+
+.footer-links button:hover {
+    text-decoration: underline;
+}
+
+
+
+

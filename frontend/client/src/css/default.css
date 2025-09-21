@@ -1,0 +1,35 @@
+
+:root {
+    --pink-logo: #ffa5c3;
+    --pink-nav: #fc79b2;
+    --pink-button: #d75681;
+    --bodoni-font: "Bodoni Moda SC", serif;
+}
+
+
+header, footer{
+    font-family: var(--bodoni-font), serif;
+}
+
+@font-face {
+    font-family: "Bodoni Moda SC";
+    src: url("../components/assets/fonts/Bodoni_Moda_SC/BodoniModaSC_72pt-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Pinyon Script";
+    src: url("../components/assets/fonts/PinyonScript-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Merriweather";
+    src: url("../components/assets/fonts/Merriweather-Regular.ttf");
+}
+
+@font-face {
+    font-family: "Tan Pearl";
+    src: url("../components/assets/fonts/tan-pearl.otf");
+}
+
