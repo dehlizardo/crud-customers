@@ -14,9 +14,8 @@ function App() {
             <Header />
             {}
             <main>
-                <h1>Bem-vindo à Lumina Bella!</h1>
-                <h2>Cadastro de clientes:</h2>
-                <h2>Deborah Lizardo</h2>
+                <h1>Lumina Bella - crud</h1>
+                <h2>Deborah Santos Lizardo</h2>
                 <MainContent></MainContent>
             </main>
             <Footer/>

@@ -2,7 +2,7 @@
     --pink-logo: #ffa5c3;
     --pink-nav: #fc79b2;
     --pink-button: #d75681;
-    --text-color: #a16937;
+    --text-color: white;
     --font-body: "Merriweather", serif;
     --font-header: "Bodoni Moda SC", serif
 }
@@ -14,10 +14,9 @@
     box-sizing: border-box;
 }
 
-/* Corpo da página */
 body {
     font-family: var(--font-body), serif;
-    background: #fff8eb;
+    background: var(--text-color);
     color: var(--text-color);
     padding: 2rem;
 }
@@ -27,20 +26,23 @@ body {
     margin: 0 auto 2rem auto;
 }
 
-/* Títulos */
-h1, h2 {
+main h1, h2 ,h2.add-client{
     font-family: var(--font-header), serif;
-    color: var(--pink-nav);
     text-align: center;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    color: var(--pink-nav);
+}
+
+.crud-main-content h2{
+    color: var(--text-color);
+    font-size: 1.6rem;
     margin-bottom: 1.5rem;
 }
 
-h1 {
-    font-size: 2.5rem;
-}
-
-h2 {
-    font-size: 1.8rem;
+.crud-main p{
+    color: #d75681;
 }
 
 /* Tabela estilizada */
@@ -77,15 +79,15 @@ tbody td {
     border-bottom: 1px solid #f9d5e5;
 }
 
-/* Botões */
-button, .btn {
-    background-color: var(--pink-button);
+/* Botão de manipulação crud */
+button.lumina-btn, .lumina-btn {
+    background-color: var(--pink-nav);
     color: white;
     border-radius: 5px;
     padding: 8px 16px;
     cursor: pointer;
     border: none;
-    font-weight: 600;
+    font-weight: 300;
     transition: background-color 0.3s ease;
     margin: 0 4px 4px 0;
     font-family: var(--font-body), serif;
@@ -95,9 +97,9 @@ button:hover, .btn:hover {
     background-color: var(--pink-nav);
 }
 
-/* Formulário */
+/* Add customer form */
 form {
-    background: white;
+    background: var(--text-color);
     padding: 1.5rem;
     border-radius: 8px;
     box-shadow: 0 0 8px rgba(215, 86, 129, 0.15);
@@ -117,21 +119,19 @@ form input[type="email"],
 form input[type="password"] {
     width: 100%;
     padding: 8px 10px;
-    margin-bottom: 12px;
+    margin-bottom: 2rem;
     border: 1px solid #f9d5e5;
     border-radius: 5px;
     font-size: 1rem;
     font-family: var(--font-body), serif;
 }
 
-/* Grupo de botões no formulário */
 .form-buttons {
     display: flex;
     gap: 10px;
     justify-content: flex-end;
 }
 
-/* Mensagens de erro/sucesso */
 .message {
     margin-bottom: 1rem;
     padding: 10px;
@@ -150,34 +150,52 @@ form input[type="password"] {
     color: #155724;
 }
 
-/* Para lista de clientes - estilo de lista simples */
+/* Customers List -show*/
+.crud-main-content {
+    margin-top: 2rem;
+    padding: 3rem 2rem;
+    background: var(--pink-logo);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-family: var(--font-body), serif;
+}
+
 ul {
     list-style: none;
     padding-left: 0;
 }
 
-ul li {
+ul.lumina-ul li {
     margin-bottom: 0.7rem;
     font-size: 1rem;
     color: var(--text-color);
     font-family: var(--font-body), serif;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
 }
 
 /* Botões inline na lista */
 ul li button {
     font-size: 0.85rem;
-    padding: 4px 8px;
+    padding: 10px 10px;
 }
 
-/* Paginação */
-.pagination {
+.pages {
     display: flex;
     justify-content: center;
     gap: 10px;
     margin-top: 1rem;
 }
 
-.pagination button {
+.pages button {
     padding: 6px 12px;
     font-size: 1rem;
+    font-weight: 300;
+    transition: background-color 0.3s ease;
+    margin: 0 4px 4px 0;
+    color: var(--text-color);
 }

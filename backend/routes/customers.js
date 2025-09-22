@@ -10,41 +10,54 @@ router.get('/', (req, res) => {
     });
 });
 
-// Get customer by ID
-router.get('/:id', (req, res) => {
-    const { id } = req.params;
-    db.query('SELECT * FROM customers WHERE id = ?', [id], (err, results) => {
-        if (err) return res.status(500).json(err);
-        res.json(results[0]);
-    });
-});
 
-// Create new customer
+// create new customer
 router.post('/', (req, res) => {
-    const { name, email, password } = req.body;
-    db.query(
-        'INSERT INTO customers (name, email, password) VALUES (?, ?, ?)',
-        [name, email, password],
-        (err, result) => {
-            if (err) return res.status(500).json(err);
-            res.status(201).json({ id: result.insertId });
+    const { name, email} = req.body;
+
+    // Verifica se o e-mail já existe
+    db.query('SELECT * FROM customers WHERE email = ?', [email], (selectErr, results) => {
+        if (selectErr) {
+            console.error('Erro ao verificar email:', selectErr);
+            return res.status(500).json({ message: 'Erro no servidor ao verificar e-mail' });
         }
-    );
+
+        if (results.length > 0) {
+            // Email já existe
+            return res.status(400).json({ message: 'Este email já está cadastrado.' });
+        }
+
+        db.query(
+            'INSERT INTO customers (name, email) VALUES (?, ?, ?)',
+            [name, email],
+            (insertErr, result) => {
+                if (insertErr) {
+                    console.error('Erro ao inserir cliente:', insertErr);
+                    return res.status(500).json({ message: 'Erro no servidor ao inserir cliente' });
+                }
+
+                res.status(201).json({ id: result.insertId });
+            }
+        );
+    });
 });
 
 // Update
 router.put('/:id', (req, res) => {
     const { id } = req.params;
-    const { name, email, password } = req.body;
+    const { name, email } = req.body;
+
     db.query(
-        'UPDATE customers SET name = ?, email = ?, password = ? WHERE id = ?',
-        [name, email, password, id],
+        'UPDATE customers SET name = ?, email = ? WHERE id = ?',
+        [name, email, id],
         (err) => {
             if (err) return res.status(500).json(err);
             res.sendStatus(200);
         }
     );
 });
+
+
 
 // Delete
 router.delete('/:id', (req, res) => {

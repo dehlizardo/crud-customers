@@ -9,17 +9,15 @@ export default function MainContent() {
     const [screen, setScreen] = useState('list');
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [formCustomer, setFormCustomer] = useState({ name: '', email: '' });
-    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
-    const [totalPages, setTotalPages] = useState(1);
+
+    const [page] = useState(1);
 
     useEffect(() => {
         setLoading(true);
         axios.get(`http://localhost:3001/api/customers`)
             .then(res => {
                 setCustomers(res.data);
-                const totalCount = parseInt(res.headers['x-total-count'], 10);
-                setTotalPages(Math.ceil(totalCount / 5));
                 setLoading(false);
             })
             .catch(err => {
@@ -42,7 +40,7 @@ export default function MainContent() {
 
     function handleDelete(id) {
         if (window.confirm('Tem certeza que deseja excluir este cliente?')) {
-            axios.delete(`http://localhost:3000/customers/${id}`)
+            axios.delete(`http://localhost:3001/api/customers/${id}`)
                 .then(() => {
                     setCustomers(customers.filter(c => c.id !== id));
                 })
@@ -59,48 +57,34 @@ export default function MainContent() {
         setFormCustomer({ ...formCustomer, [e.target.name]: e.target.value });
     }
 
-    function handleSubmit(e) {
-        e.preventDefault();
-
-        if (selectedCustomer) {
-            axios.put(`http://localhost:3000/customers/${selectedCustomer.id}`, formCustomer)
-                .then(res => {
-                    setCustomers(customers.map(c => c.id === selectedCustomer.id ? res.data : c));
-                    setScreen('list');
-                })
-                .catch(err => console.error('Erro ao atualizar:', err));
-        } else {
-            axios.post('http://localhost:3000/customers', formCustomer)
-                .then(res => {
-                    setCustomers([...customers, res.data]);
-                    setScreen('list');
-                })
-                .catch(err => console.error('Erro ao criar:', err));
-        }
-    }
 
     function renderList() {
         return (
-            <div>
+            <div className="crud-main-content">
                 <h2>Lista de Clientes</h2>
-                <button onClick={handleAdd}>Adicionar Cliente</button>
                 {loading ? <p>Carregando...</p> : (
-                    <ul>
+                    <ul className="lumina-ul">
                         {customers.map(c => (
                             <li key={c.id}>
-                                {c.name} - {c.email} &nbsp;
-                                <button onClick={() => handleView(c)}>Ver</button>
-                                <button onClick={() => handleEdit(c)}>Editar</button>
-                                <button onClick={() => handleDelete(c.id)}>Excluir</button>
+                                <div className="cliente-info">
+                                    {c.name} - {c.email}
+                                </div>
+                                <div className="botoes-cliente">
+                                    <button className="lumina-btn" onClick={() => handleView(c)}>Ver</button>
+                                    <button className="lumina-btn" onClick={() => handleEdit(c)}>Editar</button>
+                                    <button className="lumina-btn" onClick={() => handleDelete(c.id)}>Excluir</button>
+                                </div>
                             </li>
+
                         ))}
                     </ul>
                 )}
-                <div>
-                    <button disabled={page <= 1} onClick={() => setPage(page - 1)}>Anterior</button>
-                    <span> Página {page} de {totalPages} </span>
-                    <button disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Próxima</button>
+                <div className="pages">
+                    <button >Anterior</button>
+                    <span> Página 1 de 1 </span>
+                    <button >Próxima</button>
                 </div>
+                <button className="lumina-btn" onClick={handleAdd}>Adicionar Cliente</button>
             </div>
         );
     }
@@ -108,7 +92,7 @@ export default function MainContent() {
     function renderForm() {
         return (
             <div>
-                <h2>{selectedCustomer ? 'Editar Cliente' : 'Novo Cliente'}</h2>
+                <h2 className="add-client">{selectedCustomer ? 'Editar Cliente' : 'Novo Cliente'}</h2>
                 <form onSubmit={handleSubmit}>
                     <input
                         type="text"
@@ -126,12 +110,50 @@ export default function MainContent() {
                         onChange={handleChange}
                         required
                     />
-                    <button type="submit">Salvar</button>
-                    <button type="button" onClick={() => setScreen('list')}>Cancelar</button>
+                    <button className="lumina-btn" type="submit">Salvar</button>
+                    <button className="lumina-btn" type="button" onClick={() => setScreen('list')}>Cancelar</button>
                 </form>
             </div>
         );
     }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+
+        // Cria um objeto só com name e email (sem password)
+        const dataToSend = {
+            name: formCustomer.name,
+            email: formCustomer.email,
+        };
+
+        if (selectedCustomer) {
+            axios.put(`http://localhost:3001/api/customers/${selectedCustomer.id}`, dataToSend)
+                .then(res => {
+                    setCustomers(customers.map(c => c.id === selectedCustomer.id ? { ...c, ...dataToSend } : c));
+                    setScreen('list');
+                })
+                .catch(err => {
+                    console.error('Erro ao atualizar:', err);
+                    alert('Erro ao atualizar cliente.');
+                });
+        } else {
+            axios.post('http://localhost:3001/api/customers', dataToSend)
+                .then(res => {
+                    setCustomers([...customers, { id: res.data.id, ...dataToSend }]);
+                    setScreen('list');
+                })
+                .catch(err => {
+                    if (err.response && err.response.status === 400) {
+                        alert(err.response.data.message);
+                    } else {
+                        console.error('Erro ao criar:', err);
+                        alert('Erro ao criar cliente (usuário duplicado).');
+                    }
+                });
+        }
+    }
+
+
 
     function renderDetail() {
         if (!selectedCustomer) return null;
@@ -152,4 +174,5 @@ export default function MainContent() {
             {screen === 'detail' && renderDetail()}
         </main>
     );
+
 }
